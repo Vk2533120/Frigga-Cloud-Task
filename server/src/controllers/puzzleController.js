@@ -19,7 +19,7 @@ async function loadPuzzle(id, res) {
 
 exports.getPuzzles = async (req, res, next) => {
   try {
-    res.json(await Puzzle.find().select('title difficulty seatCount'));
+    res.json(await Puzzle.find().sort('order').select('title difficulty seatCount'));
   } catch (err) { next(err); }
 };
 

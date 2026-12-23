@@ -20,6 +20,7 @@ const puzzleSchema = new mongoose.Schema({
   difficulty: { type: String, enum: ['easy', 'medium', 'hard'], default: 'easy' },
   people: { type: [String], required: true },
   seatCount: { type: Number, required: true },
+  order: { type: Number, default: 0 },
   clues: [clueSchema],
 });
 
