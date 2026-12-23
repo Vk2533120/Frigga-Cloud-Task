@@ -40,7 +40,7 @@ exports.checkPuzzle = async (req, res, next) => {
     if (problem) return res.status(400).json({ message: problem });
 
     const result = checkArrangement(puzzle, arrangement);
-    await Attempt.create({ puzzle: puzzle._id, arrangement, correct: result.correct });
+    await Attempt.create({ puzzle: puzzle._id, user: req.user._id, arrangement, correct: result.correct });
     res.json(result);
   } catch (err) { next(err); }
 };

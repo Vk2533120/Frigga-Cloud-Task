@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { checkArrangement } from '../api/puzzleApi';
 import ClueList from './ClueList';
 
-export default function SeatingBoard({ puzzle, onBack }) {
+
+export default function SeatingBoard({ puzzle, onBack, onLogin }) {
+  const { user } = useAuth();
   const [seats, setSeats] = useState(Array(puzzle.seatCount).fill(null));
   const [result, setResult] = useState(null);
   const [message, setMessage] = useState('');
@@ -47,6 +50,10 @@ export default function SeatingBoard({ puzzle, onBack }) {
   };
 
   const handleSubmit = async () => {
+    if (!user) {
+      setMessage('Please log in to submit your answer.');
+      return;
+    }
     if (seats.includes(null)) {
       setMessage('Please seat everyone before submitting.');
       return;
@@ -72,6 +79,12 @@ export default function SeatingBoard({ puzzle, onBack }) {
     <div>
       <button className="btn" onClick={onBack}>&larr; Back to puzzles</button>
       <h2 className="puzzle-title">{puzzle.title}</h2>
+        {!user && (
+        <div className="notice">
+          You are not logged in.{' '}
+          <button className="link-btn" onClick={onLogin}>Log in</button> to submit answers and track your progress.
+        </div>
+      )}
 
       <ClueList clues={puzzle.clues} failedClues={result?.failedClues} />
 

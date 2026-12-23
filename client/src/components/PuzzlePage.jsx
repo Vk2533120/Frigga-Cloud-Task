@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getPuzzle } from '../api/puzzleApi';
 import SeatingBoard from './SeatingBoard';
 
-export default function PuzzlePage({ id, onBack }) {
+export default function PuzzlePage({ id, onBack, onLogin }) {
   const [puzzle, setPuzzle] = useState(null);
   const [error, setError] = useState('');
 
@@ -24,5 +24,5 @@ export default function PuzzlePage({ id, onBack }) {
   }
   if (!puzzle) return <p className="status">Loading puzzle...</p>;
 
-  return <SeatingBoard puzzle={puzzle} onBack={onBack} />;
+  return <SeatingBoard puzzle={puzzle} onBack={onBack} onLogin={onLogin} />;
 }
